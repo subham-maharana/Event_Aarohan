@@ -14,12 +14,14 @@ export function ListSessionPanel() {
           Running a sim at your gym?
         </h2>
         <p className="list-session-text">
-          Send the date, time, price and booking link on WhatsApp. We add it the same day, free.
+          {numericPhone
+            ? "Send the date, time, price and booking link on WhatsApp. We add it the same day, free."
+            : "WhatsApp submissions will open here soon. Once live, send your gym's date, time, price and booking link and we add it free the same day."}
         </p>
       </div>
 
-      <div>
-        {numericPhone ? (
+      {numericPhone ? (
+        <div>
           <a
             className="btn-primary"
             href={`https://wa.me/${numericPhone}`}
@@ -28,10 +30,8 @@ export function ListSessionPanel() {
           >
             Message on WhatsApp →
           </a>
-        ) : (
-          <div className="whatsapp-box">{SITE_CONFIG.whatsappUnsetText}</div>
-        )}
-      </div>
+        </div>
+      ) : null}
     </section>
   );
 }

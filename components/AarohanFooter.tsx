@@ -2,13 +2,15 @@ import { SITE_CONFIG } from "@/data/listings";
 import { BrandLogo } from "./BrandLogo";
 
 interface AarohanFooterProps {
+  basePath?: string;
   onNavigate?: (hash: string) => void;
 }
 
-export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
+export function AarohanFooter({ basePath = "", onNavigate }: AarohanFooterProps) {
   const handleLinkClick = (hash: string) => {
     onNavigate?.(hash);
   };
+  const toHref = (hash: string) => `${basePath}${hash}`;
 
   return (
     <footer className="af">
@@ -17,7 +19,7 @@ export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
           <div className="af-brand">
             <a
               className="af-logo-row"
-              href="#all"
+              href={toHref("#all")}
               aria-label={SITE_CONFIG.brandSpoken}
               onClick={() => handleLinkClick("#all")}
             >
@@ -31,17 +33,17 @@ export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
             <h2>Explore</h2>
             <ul>
               <li>
-                <a href="#all" onClick={() => handleLinkClick("#all")}>
+                <a href={toHref("#all")} onClick={() => handleLinkClick("#all")}>
                   Hyrox sims
                 </a>
               </li>
               <li>
-                <a href="#races" onClick={() => handleLinkClick("#races")}>
+                <a href={toHref("#races")} onClick={() => handleLinkClick("#races")}>
                   Races
                 </a>
               </li>
               <li>
-                <a href="#gyms" onClick={() => handleLinkClick("#gyms")}>
+                <a href={toHref("#gyms")} onClick={() => handleLinkClick("#gyms")}>
                   Gyms
                 </a>
               </li>
@@ -52,22 +54,22 @@ export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
             <h2>Cities</h2>
             <ul>
               <li>
-                <a href="#bangalore" onClick={() => handleLinkClick("#bangalore")}>
+                <a href={toHref("#bangalore")} onClick={() => handleLinkClick("#bangalore")}>
                   Bangalore
                 </a>
               </li>
               <li>
-                <a href="#noida" onClick={() => handleLinkClick("#noida")}>
+                <a href={toHref("#noida")} onClick={() => handleLinkClick("#noida")}>
                   Noida
                 </a>
               </li>
               <li>
-                <a href="#delhi-ncr" onClick={() => handleLinkClick("#delhi-ncr")}>
+                <a href={toHref("#delhi-ncr")} onClick={() => handleLinkClick("#delhi-ncr")}>
                   Delhi NCR
                 </a>
               </li>
               <li>
-                <a href="#london" onClick={() => handleLinkClick("#london")}>
+                <a href={toHref("#london")} onClick={() => handleLinkClick("#london")}>
                   London
                 </a>
               </li>
@@ -78,7 +80,7 @@ export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
             <h2>For gyms</h2>
             <ul>
               <li>
-                <a href="#list" onClick={() => handleLinkClick("#list")}>
+                <a href={toHref("#list")} onClick={() => handleLinkClick("#list")}>
                   List your session
                 </a>
               </li>
@@ -100,7 +102,7 @@ export function AarohanFooter({ onNavigate }: AarohanFooterProps) {
 
           <div className="af-add">
             <h2>Add your sim</h2>
-            <a className="af-card" href="#list" onClick={() => handleLinkClick("#list")}>
+            <a className="af-card" href={toHref("#list")} onClick={() => handleLinkClick("#list")}>
               <strong>Running a sim at your gym?</strong>
               Send the date, time, price and booking link on WhatsApp. We add it the same day, free.
             </a>

@@ -1,6 +1,10 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
 import type { KeyboardEvent } from "react";
+import { findVenuePageIdForSession } from "@/data/gymDetails";
 import type { SessionItem } from "@/data/listings";
+import { CardLineIcon, CardMedia } from "./CardMedia";
 
 export type CardLayoutMode = "vertical" | "horizontal";
 
@@ -11,9 +15,18 @@ interface SessionCardProps {
   onSelect: (id: string) => void;
 }
 
+function buildDateTimeText(dateLabel?: string, timeLabel?: string): string {
+  const date = dateLabel?.trim() || "";
+  const time = timeLabel?.trim() || "";
+  if (!date) return time;
+  if (!time) return date;
+  if (time.toLowerCase().startsWith(date.toLowerCase())) return time;
+  return `${date} · ${time}`;
+}
+
 export function SessionCard({ item, layout, isSelected, onSelect }: SessionCardProps) {
-  const isPrimaryButton = Boolean(item.isPrimaryDate);
-  const subMeta = [item.dateLabel, item.sessionLine].filter(Boolean).join(" · ");
+  const dateTimeText = buildDateTimeText(item.dateLabel, item.timeLabel || item.sessionLine);
+  const venuePageId = findVenuePageIdForSession(item.id);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -22,96 +35,78 @@ export function SessionCard({ item, layout, isSelected, onSelect }: SessionCardP
     }
   };
 
-  if (layout === "horizontal") {
-    return (
-      <article
-        className={`peloton-card peloton-card--horizontal${isSelected ? " is-selected" : ""}`}
-        data-listing-id={item.id}
-        tabIndex={0}
-        aria-selected={isSelected}
-        onClick={() => onSelect(item.id)}
-        onKeyDown={handleKeyDown}
-      >
-        {item.image ? (
-          <div className="peloton-media peloton-media--horizontal">
-            <Image
-              src={item.image}
-              alt={item.imageAlt || item.title}
-              fill
-              sizes="196px"
-              className="card-photo"
-            />
-          </div>
-        ) : null}
-
-        <div className="peloton-h-content">
-          <div className="peloton-head">
-            <h3 className="peloton-title">{item.title}</h3>
-            {item.venue ? <div className="peloton-subtitle">{item.venue}</div> : null}
-          </div>
-
-          <div className="peloton-footer">
-            <div className="peloton-footer-copy">
-              {item.price ? <div className="peloton-price">{item.price}</div> : null}
-              {subMeta ? <div className="peloton-meta">{subMeta}</div> : null}
-              {item.pinWarning ? <div className="card-pin-note">{item.pinWarning}</div> : null}
-            </div>
-            <a
-              className={`${isPrimaryButton ? "btn-primary" : "btn-secondary"} peloton-cta`}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => event.stopPropagation()}
-            >
-              {item.ctaLabel} →
-            </a>
-          </div>
-        </div>
-      </article>
-    );
-  }
-
   return (
     <article
-      className={`peloton-card peloton-card--vertical${isSelected ? " is-selected" : ""}`}
+      className={`sim-card sim-card--${layout}${isSelected ? " is-selected" : ""}`}
       data-listing-id={item.id}
       tabIndex={0}
       aria-selected={isSelected}
       onClick={() => onSelect(item.id)}
       onKeyDown={handleKeyDown}
     >
-      <div className="peloton-head">
-        <h3 className="peloton-title">{item.title}</h3>
-        {item.venue ? <div className="peloton-subtitle">{item.venue}</div> : null}
-      </div>
+      <CardMedia
+        image={item.image}
+        alt={item.imageAlt || item.title}
+        orientation={layout}
+        sizes={
+          layout === "horizontal"
+            ? "(max-width: 640px) 100vw, 204px"
+            : "(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 350px"
+        }
+        fallbackPrimary={item.dateMain || item.dateLabel}
+        fallbackSecondary={item.dateTop}
+      />
 
-      {item.image ? (
-        <div className="peloton-media">
-          <Image
-            src={item.image}
-            alt={item.imageAlt || item.title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
-            className="card-photo"
-          />
-        </div>
-      ) : null}
+      <div className="sim-card-body">
+        <div className="sim-card-copy">
+          <h3 className="sim-card-title">{item.title}</h3>
 
-      <div className="peloton-footer">
-        <div className="peloton-footer-copy">
-          {item.price ? <div className="peloton-price">{item.price}</div> : null}
-          {subMeta ? <div className="peloton-meta">{subMeta}</div> : null}
-          {item.pinWarning ? <div className="card-pin-note">{item.pinWarning}</div> : null}
+          <div className="card-meta-list">
+            {item.venue ? (
+              <div className="card-meta-row">
+                <CardLineIcon kind="pin" />
+                {venuePageId ? (
+                  <Link
+                    href={`/gyms/${venuePageId}`}
+                    className="card-venue-link"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {item.venue}
+                  </Link>
+                ) : (
+                  <span>{item.venue}</span>
+                )}
+              </div>
+            ) : null}
+            {dateTimeText ? (
+              <div className="card-meta-row">
+                <CardLineIcon kind="calendar" />
+                <span>{dateTimeText}</span>
+              </div>
+            ) : null}
+            {item.formatLabel ? (
+              <div className="card-meta-row">
+                <CardLineIcon kind="format" />
+                <span>{item.formatLabel}</span>
+              </div>
+            ) : null}
+          </div>
         </div>
-        <a
-          className={`${isPrimaryButton ? "btn-primary" : "btn-secondary"} peloton-cta`}
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(event) => event.stopPropagation()}
-        >
-          {item.ctaLabel} →
-        </a>
+
+        <div className="sim-card-footer">
+          {item.price ? (
+            <div className={`sim-price${item.isQuietPrice ? " is-quiet" : ""}`}>{item.price}</div>
+          ) : null}
+          <a
+            className="btn-primary sim-card-cta"
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {item.ctaLabel} →
+          </a>
+        </div>
       </div>
     </article>
   );

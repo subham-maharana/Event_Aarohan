@@ -92,7 +92,7 @@ export function MapPinSheet({ item, onClose }: MapPinSheetProps) {
 
                 <div className="pin-sheet-header">
                   <div className="pin-sheet-header-copy">
-                    <span className="meta-chip">{item.kindLabel}</span>
+                    <span className="ds-card-kicker">{item.kindLabel}</span>
                     <h3 className="pin-sheet-title">{item.title}</h3>
                     {item.location ? <div className="pin-sheet-sub">{item.location}</div> : null}
                   </div>

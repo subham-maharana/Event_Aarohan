@@ -8,10 +8,11 @@ export type NavKey = "sims" | "races" | "gyms" | "list";
 
 interface SiteHeaderProps {
   activeNav: NavKey;
+  basePath?: string;
   onNavigate?: (hash: string) => void;
 }
 
-export function SiteHeader({ activeNav, onNavigate }: SiteHeaderProps) {
+export function SiteHeader({ activeNav, basePath = "", onNavigate }: SiteHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,12 +28,14 @@ export function SiteHeader({ activeNav, onNavigate }: SiteHeaderProps) {
     onNavigate?.(hash);
   };
 
+  const toHref = (hash: string) => `${basePath}${hash}`;
+
   return (
     <div className="site-header-wrap">
       <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
         <a
           className="brand-link"
-          href="#all"
+          href={toHref("#all")}
           aria-label={`${SITE_CONFIG.brandSpoken} ${SITE_CONFIG.productName}`}
           onClick={() => handleLinkClick("#all")}
         >
@@ -46,28 +49,28 @@ export function SiteHeader({ activeNav, onNavigate }: SiteHeaderProps) {
         <nav className="main-nav" aria-label="Primary navigation">
           <a
             className={`nav-link${activeNav === "sims" ? " is-active" : ""}`}
-            href="#all"
+            href={toHref("#all")}
             onClick={() => handleLinkClick("#all")}
           >
             Hyrox sims
           </a>
           <a
             className={`nav-link${activeNav === "races" ? " is-active" : ""}`}
-            href="#races"
+            href={toHref("#races")}
             onClick={() => handleLinkClick("#races")}
           >
             Races
           </a>
           <a
             className={`nav-link${activeNav === "gyms" ? " is-active" : ""}`}
-            href="#gyms"
+            href={toHref("#gyms")}
             onClick={() => handleLinkClick("#gyms")}
           >
             Gyms
           </a>
           <a
             className={`nav-link is-cta${activeNav === "list" ? " is-active" : ""}`}
-            href="#list"
+            href={toHref("#list")}
             onClick={() => handleLinkClick("#list")}
           >
             List your session

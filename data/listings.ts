@@ -6,6 +6,7 @@ import img04 from "./04.jpg";
 import img05 from "./05.jpg";
 import img06 from "./06.jpg";
 import img07 from "./07.jpg";
+import img08 from "./bg-gym.jpg";
 
 /**
  * Single source of truth for all Race Prep listings:
@@ -47,9 +48,12 @@ export interface SessionItem {
   title: string;
   venue?: string;
   sessionLine?: string;
+  formatLabel?: string;
+  timeLabel?: string;
   source?: string;
   pinWarning?: string;
   price?: string;
+  isQuietPrice?: boolean;
   ctaLabel: string;
   url: string;
   image?: StaticImageData | null;
@@ -66,6 +70,8 @@ export interface RaceItem {
   venue?: string;
   ctaLabel: string;
   url: string;
+  image?: StaticImageData | null;
+  imageAlt?: string;
   coordinates: [number, number] | null;
 }
 
@@ -154,6 +160,8 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "Hyrox Simulation",
     venue: "The Fit Ground, Koramangala, Bangalore",
     sessionLine: "Full sim + technique · 4:00 to 6:00 PM",
+    formatLabel: "Full sim + technique",
+    timeLabel: "4:00 to 6:00 PM",
     source: "Found on District · checked 13 Dec",
     price: "₹990",
     ctaLabel: "Book on District",
@@ -175,8 +183,11 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "Hyrox Adda",
     venue: "The Fit Ground, Koramangala, Bangalore",
     sessionLine: "Technique + 45 min sim · multiple dates",
+    formatLabel: "Technique + 45 min sim",
+    timeLabel: "Multiple dates · time on District",
     source: "Found on District · checked 13 Dec",
-    price: "See listing",
+    price: "Price on District",
+    isQuietPrice: true,
     ctaLabel: "Book on District",
     url: "https://www.district.in/events/hyrox-adda-dec14-2025-buy-tickets",
     image: img03,
@@ -196,6 +207,8 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "Free Hyrox Simulation",
     venue: "Pump Nation, Sector 14 and Sector 46 (city not stated in post)",
     sessionLine: "Full sim · Every weekend, time by DM",
+    formatLabel: "Full sim",
+    timeLabel: "Every weekend · time by DM",
     source: "Found on Instagram · checked 13 Dec",
     pinWarning: "No map pin until the city is confirmed.",
     price: "Free",
@@ -218,8 +231,11 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "Weekend race-prep classes",
     venue: "DopaFitt, Delhi",
     sessionLine: "Sim relays + race prep · Weekends",
+    formatLabel: "Sim relays + race prep",
+    timeLabel: "Weekends",
     source: "Found on LocalSamosa gym guide · checked 13 Dec",
-    price: "Ask gym",
+    price: "Price on LocalSamosa",
+    isQuietPrice: true,
     ctaLabel: "See the guide",
     url: "https://www.localsamosa.com/business/pan-india-hyrox-clubs-12660736",
     image: img07,
@@ -239,6 +255,8 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "The Hyrox Simulator",
     venue: "Club EverStrong, Bellandur, Bangalore",
     sessionLine: "Assessed full sim · 2 hours",
+    formatLabel: "Assessed full sim",
+    timeLabel: "By appointment · 2 hours",
     source: "Found on the club website · checked 13 Dec",
     price: "From ₹2,499",
     ctaLabel: "Book with club",
@@ -260,8 +278,11 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "ONE LDN Simulation Zone",
     venue: "ONE LDN, Imperial Wharf, London",
     sessionLine: "Solo & Doubles sim blocks · Imperial Wharf",
+    formatLabel: "Solo & Doubles sim blocks",
+    timeLabel: "Weekly · check club schedule",
     source: "Found on club website",
-    price: "Check club",
+    price: "Price on ONE LDN",
+    isQuietPrice: true,
     ctaLabel: "Book with club",
     url: "https://oneldn.com/",
     image: img04,
@@ -281,8 +302,11 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "SOLO60 Private HYROX Studio",
     venue: "SOLO60, Moorgate, London",
     sessionLine: "Private simulation session · 60 min by the hour",
+    formatLabel: "Private simulation session",
+    timeLabel: "60 min · by appointment",
     source: "Found on club website",
-    price: "See booking",
+    price: "Price on SOLO60",
+    isQuietPrice: true,
     ctaLabel: "Book with club",
     url: "https://solo60.com/",
     image: img06,
@@ -302,12 +326,15 @@ export const SESSIONS: readonly SessionItem[] = [
     title: "Gymnasium Club Simulations",
     venue: "Gymnasium, Wandsworth, London",
     sessionLine: "Structured pacing simulation · club waves",
+    formatLabel: "Structured pacing simulation",
+    timeLabel: "Scheduled club waves",
     source: "Found on club website",
-    price: "Ask gym",
+    price: "Price on Gymnasium",
+    isQuietPrice: true,
     ctaLabel: "See club page",
     url: "https://gymnasium.fit/",
-    image: img01,
-    imageAlt: "Athletes running pacing laps during club simulation waves",
+    image: img08,
+    imageAlt: "Workout space and turf inside Gymnasium Wandsworth",
     coordinates: [51.455, -0.192],
   },
 ];
@@ -322,6 +349,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "India Expo Mart, Greater Noida",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/event/hyrox-noida/",
+    image: img04,
+    imageAlt: "HYROX race sled lanes and arena setup for HYROX Noida",
     coordinates: [28.4712, 77.5024],
   },
   {
@@ -333,6 +362,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "BIEC, Bengaluru",
     ctaLabel: "Official race page",
     url: "https://hyrox.co.in/",
+    image: img01,
+    imageAlt: "Athletes running during HYROX Bengaluru race prep",
     coordinates: [13.0605, 77.4738],
   },
   {
@@ -344,6 +375,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "Olympia London, London",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img02,
+    imageAlt: "Athlete pushing heavy sled on the track ahead of HYROX London Olympia",
     coordinates: [51.4994, -0.2121],
   },
   {
@@ -355,6 +388,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "AsiaWorld-Expo, Hong Kong",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img07,
+    imageAlt: "Team athletes pacing during HYROX race preparation",
     coordinates: [22.3195, 113.9397],
   },
   {
@@ -366,6 +401,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "Manchester Central, Manchester",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img03,
+    imageAlt: "Athlete driving pace on the ergometer ahead of HYROX Manchester",
     coordinates: [53.4773, -2.2363],
   },
   {
@@ -377,6 +414,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "RAI Amsterdam, Amsterdam",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img05,
+    imageAlt: "Athletes carrying sandbags on the course ahead of HYROX Amsterdam",
     coordinates: [52.3414, 4.8883],
   },
   {
@@ -388,6 +427,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "SEC, Glasgow",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img06,
+    imageAlt: "Strength plates and conditioning lanes for HYROX Glasgow prep",
     coordinates: [55.8609, -4.2881],
   },
   {
@@ -399,6 +440,8 @@ export const RACES: readonly RaceItem[] = [
     venue: "Grand Palais, Paris",
     ctaLabel: "Official race page",
     url: "https://hyrox.com/find-my-race/",
+    image: img04,
+    imageAlt: "Indoor race turf and sled stations ahead of HYROX Paris Grand Palais",
     coordinates: [48.8661, 2.3125],
   },
 ];
@@ -415,8 +458,8 @@ export const GYMS: readonly GymItem[] = [
     source: "Found on gym website",
     ctaLabel: "Visit gym",
     url: "https://www.fitzone360.in/",
-    image: img06,
-    imageAlt: "Outdoor conditioning plates at FitZone360",
+    image: img08,
+    imageAlt: "FitZone360 outdoor hybrid HYROX conditioning zone",
     coordinates: [28.572, 77.4758],
   },
   {
@@ -430,8 +473,8 @@ export const GYMS: readonly GymItem[] = [
     source: "Found on gym website",
     ctaLabel: "Visit gym",
     url: "https://www.warriorfitflow.com/",
-    image: img04,
-    imageAlt: "Sled track training space at Warrior Fitflow",
+    image: img02,
+    imageAlt: "Athlete driving sled during Warrior Fitflow HYROX training",
     coordinates: [28.5048, 77.4126],
   },
   {
@@ -446,7 +489,7 @@ export const GYMS: readonly GymItem[] = [
     ctaLabel: "Visit gym",
     url: "https://www.instagram.com/p/DfUMOOhKr7M/",
     image: img05,
-    imageAlt: "Sandbag lunges at Sehat Performance Club",
+    imageAlt: "Athletes carrying sandbags at Sehat Performance Club",
     coordinates: [28.5638, 77.0565],
   },
   {
@@ -461,7 +504,7 @@ export const GYMS: readonly GymItem[] = [
     ctaLabel: "Visit gym",
     url: "https://luma.com/cz7dn1gd",
     image: img03,
-    imageAlt: "Ergometer station inside Jetts Fitness Vasant Kunj",
+    imageAlt: "Ergometer pacing station at Jetts Fitness Vasant Kunj",
     coordinates: [28.5264, 77.1457],
   },
   {
@@ -475,8 +518,8 @@ export const GYMS: readonly GymItem[] = [
     source: "Found on Luma",
     ctaLabel: "Visit gym",
     url: "https://luma.com/4iuennax",
-    image: img02,
-    imageAlt: "Sled push lane at The Playground Gurugram",
+    image: img07,
+    imageAlt: "Team athletes pushing sled in relays at The Playground",
     coordinates: [28.3931, 76.9589],
   },
   {
@@ -491,7 +534,7 @@ export const GYMS: readonly GymItem[] = [
     ctaLabel: "Visit gym",
     url: "https://www.indiarunning.com/events/6262fitnessxpacexminihyroxsimulation-35359",
     image: img01,
-    imageAlt: "Athletes competing in Mini Hyrox simulation at 6262 Fitness x PaceX",
+    imageAlt: "Athletes running simulation laps with 6262 Fitness x PaceX",
     coordinates: [12.9116, 77.6389],
   },
   {
@@ -505,8 +548,8 @@ export const GYMS: readonly GymItem[] = [
     source: "Found on HappeningNext",
     ctaLabel: "Visit gym",
     url: "https://happeningnext.com/event/the-hybrid-simulation-eid1ar6uh5c9c",
-    image: img07,
-    imageAlt: "Athletes teaming up for sled push at Strength Gurukul",
+    image: img06,
+    imageAlt: "Strength plates and turf lanes at Strength Gurukul",
     coordinates: [12.924, 77.4847],
   },
   {
@@ -520,8 +563,8 @@ export const GYMS: readonly GymItem[] = [
     source: "Found on gym website",
     ctaLabel: "Visit gym",
     url: "https://www.hyfit.co.in/hyrox",
-    image: img06,
-    imageAlt: "HYROX turf and plate stations inside HyFit studio",
+    image: img04,
+    imageAlt: "Coached HYROX sled lanes inside HyFit HSR Layout",
     coordinates: [12.9244, 77.6497],
   },
 ];

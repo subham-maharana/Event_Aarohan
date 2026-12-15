@@ -403,6 +403,20 @@ export function RacePrepApp({ initialViewerGeo }: { initialViewerGeo?: ViewerGeo
 
       <div className="page-shell page-shell--after-hero">
         <main>
+          <div className="directory-stats-bar" aria-label="Directory summary">
+            <span className="directory-stat">
+              <strong>{SESSIONS.length}</strong> sessions listed
+            </span>
+            <span className="directory-stat-sep" aria-hidden="true">·</span>
+            <span className="directory-stat">
+              <strong>{RACES.length}</strong> upcoming races
+            </span>
+            <span className="directory-stat-sep" aria-hidden="true">·</span>
+            <span className="directory-stat">
+              <strong>{GYMS.length}</strong> gyms that run sims
+            </span>
+          </div>
+
           <section className="toolbar" aria-label="City filters and view switch">
             <div className="city-filters" role="group" aria-label="Filter by city">
               {CITY_FILTERS.map((filter) => {
@@ -534,6 +548,9 @@ export function RacePrepApp({ initialViewerGeo }: { initialViewerGeo?: ViewerGeo
                     <h2 id="heading-sims" className="section-title">
                       Hyrox sims
                     </h2>
+                    <p className="section-subtitle">
+                      Practice HYROX races, half sims and coached prep sessions near you.
+                    </p>
                   </div>
                   <div className={gridOrStackClass}>
                     {filtered.sessions.map((item) => (
@@ -553,8 +570,11 @@ export function RacePrepApp({ initialViewerGeo }: { initialViewerGeo?: ViewerGeo
                 <section id="races" className="section-group" aria-labelledby="heading-races">
                   <div className="section-header">
                     <h2 id="heading-races" className="section-title">
-                      Races
+                      Upcoming HYROX races
                     </h2>
+                    <p className="section-subtitle">
+                      Official race calendar dates and live day countdowns.
+                    </p>
                   </div>
                   <div className={gridOrStackClass}>
                     {filtered.races.map((race) => (
@@ -576,6 +596,9 @@ export function RacePrepApp({ initialViewerGeo }: { initialViewerGeo?: ViewerGeo
                     <h2 id="heading-gyms" className="section-title">
                       Gyms
                     </h2>
+                    <p className="section-subtitle">
+                      Training clubs and studios offering HYROX race-prep classes.
+                    </p>
                   </div>
                   <div className={gridOrStackClass}>
                     {filtered.gyms.map((gym) => (

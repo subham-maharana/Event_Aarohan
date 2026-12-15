@@ -8,7 +8,7 @@ import bgArena from "@/data/04.jpg";
 import bgLunges from "@/data/05.jpg";
 import bgTeam from "@/data/07.jpg";
 import bgGym from "@/data/06.jpg";
-import { CITY_FILTERS, GYMS, RACES, SESSIONS, type CityId } from "@/data/listings";
+import { CITY_FILTERS, type CityId } from "@/data/listings";
 
 interface HeroSectionProps {
   searchQuery: string;
@@ -223,21 +223,6 @@ export function HeroSection({
               Search
             </button>
           </form>
-
-          <div className="hero-stats hero-stats--centered" aria-label="Directory summary">
-            <div className="stat-tile">
-              <span className="stat-value">{SESSIONS.length}</span>
-              <span className="stat-label">sessions listed</span>
-            </div>
-            <div className="stat-tile">
-              <span className="stat-value">{RACES.length}</span>
-              <span className="stat-label">upcoming races</span>
-            </div>
-            <div className="stat-tile">
-              <span className="stat-value">{GYMS.length}</span>
-              <span className="stat-label">gyms that run sims</span>
-            </div>
-          </div>
         </div>
       </div>
 
